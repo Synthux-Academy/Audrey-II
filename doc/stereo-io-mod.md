@@ -16,8 +16,9 @@ So adding an input is a hardware-only mod. Two common approaches:
 
    A mono (TS) cable also works: it simply feeds the left input.
 2. **Swap the two mono jacks for TRS jacks.** Desolder the original mono jacks
-   and replace them with stereo Thonkiconns, giving one stereo output and one
-   stereo input on the same footprint. The rest of this page covers this option.
+   and replace them with stereo 3.5 mm jacks (PJ301CM Stereo or Thonkiconn
+   WQP419GR). That puts one stereo output and one stereo input on the same
+   footprint. The rest of this page covers this option.
 
 The audio pins 16–19 are on the side of the Daisy where the Synthux pin
 numbers match the Seed pin numbers.
@@ -28,20 +29,39 @@ numbers match the Seed pin numbers.
 
 ## Option 2: swapping the jacks on the Designer PCB
 
-> **Fit warning:** the stereo Thonkiconn (PJ366ST) does not sit in exactly the
-> same place as the original mono jack, so the centre of the jack ends up
-> slightly off from the original hole. This mod has not been tested with the
-> official Audrey II faceplate. Check the alignment before soldering, and be
-> ready to enlarge the panel holes slightly if needed.
+> **Fit warning:** the Thonkiconn WQP419GR (formerly PJ366ST) does not sit in
+> exactly the same place as the original mono jack, so the centre of the jack
+> ends up slightly off from the original hole. Neither stereo jack has been
+> tested with the official Audrey II faceplate. Check the alignment before
+> soldering, and be ready to enlarge the panel holes slightly if needed.
 
 For standard assembly reference, see the
 [Audrey II Assembly Tutorial](https://tsemah.notion.site/Audrey-II-Assembly-Tutorial-1736331933b8809f8412f94f634622a5).
 
 ### Required components
 
-- 2× Thonkiconn stereo 3.5 mm jacks (PJ366ST)
+Choose one of two compatible stereo 3.5 mm (TRS) jacks (2×):
 
-These TRS jacks provide Left (Tip), Right (Ring) and Ground (Sleeve).
+- **[PJ301CM Stereo](https://www.exploding-shed.com/pj301cm-stereo/100681P050):**
+  fits the Designer PCB footprint directly with no bent ground pin. Pin 1
+  (Sleeve) lands on the footprint's blue GND pad, Pin 3 (Tip) lands on the red
+  signal pad and Pin 2 (Ring) lands on the isolated green pad.
+- **[Thonkiconn Stereo WQP419GR](https://www.exploding-shed.com/thonkiconn-stereo-wqp419gr-20-pcs/100516P020):**
+  green stereo jack, formerly named PJ366ST. Fits the footprint, but its long
+  Sleeve pin sits outside the footprint and must be bent onto the neighbouring
+  footprint's GND pad.
+
+Both options provide Left (Tip), Right (Ring) and Ground (Sleeve), and both
+still require bridging the isolated Ring pad to the adjacent matrix slot for
+the second audio channel.
+
+> **Do not buy Thonkiconn Mono WQP518MA.** It looks like a black version of
+> the green WQP419GR with the same outer leg, but it is a mono (TS) jack with
+> an internal normalled switch. When a cable is unplugged, the switch closes an
+> internal signal path. Plugging in a cable opens the switch and routes the
+> external signal instead. It has no Ring contact and cannot carry stereo.
+
+![PJ301CM Stereo pinout and Designer PCB footprint overlay: Pin 1 (Sleeve) to blue GND pad, Pin 3 (Tip) to red signal pad, Pin 2 (Ring) to isolated green pad](img/stereo-mod/PJ301CM_footprint.jpg)
 
 ### Desoldering the original jacks
 
@@ -73,14 +93,14 @@ to the Daisy like any other.
 
 ### Wiring reference
 
-| Jack | Signal      | Jack pin | Matrix slot      | Synthux pin | Stock build     |
-| :--- | :---------- | :------- | :--------------- | :---------- | :-------------- |
-| Out  | Left Out    | Tip      | 76               | 18          | 76 → 18 (keep)  |
-| Out  | Right Out   | Ring     | 71 (bridged)     | 19          | was 77 → 19     |
-| Out  | Ground      | Sleeve   | neighbouring GND | –           | –               |
-| In   | Left In     | Tip      | 77               | 16          | –               |
-| In   | Right In    | Ring     | 72 (bridged)     | 17          | –               |
-| In   | Ground      | Sleeve   | neighbouring GND | –           | –               |
+| Jack | Signal      | Jack pin | Matrix slot                                           | Synthux pin | Stock build     |
+| :--- | :---------- | :------- | :---------------------------------------------------- | :---------- | :-------------- |
+| Out  | Left Out    | Tip      | 76                                                    | 18          | 76 → 18 (keep)  |
+| Out  | Right Out   | Ring     | 71 (bridged)                                          | 19          | was 77 → 19     |
+| Out  | Ground      | Sleeve   | footprint GND (PJ301CM) / neighbouring GND (WQP419GR) |             |                 |
+| In   | Left In     | Tip      | 77                                                    | 16          |                 |
+| In   | Right In    | Ring     | 72 (bridged)                                          | 17          |                 |
+| In   | Ground      | Sleeve   | footprint GND (PJ301CM) / neighbouring GND (WQP419GR) |             |                 |
 
 In short, once the two TRS jacks are fitted in slots 76 and 77:
 
@@ -88,12 +108,18 @@ In short, once the two TRS jacks are fitted in slots 76 and 77:
 - **Move 1 wire:** the existing wire from 77 → 19 moves to 71 → 19.
   The 76 → 18 wire stays as it is.
 - **Add 2 wires:** 77 → 16 and 72 → 17.
-- **Ground:** bend each jack's Sleeve pin onto the neighbouring GND pad (see below).
+- **Ground:** PJ301CM Stereo solders straight to the footprint's GND pad. On
+  Thonkiconn WQP419GR (PJ366ST), bend each jack's Sleeve pin onto the
+  neighbouring GND pad (see below).
 
 For an overview of all pins, see this
 [pin table spreadsheet](https://docs.google.com/spreadsheets/d/1xtg_s1tk8tm-6qNkBLFc6V1L_Mpmu-PCOvv7qEyr9mU/edit?usp=sharing).
 
 ### Bridging the Ring pads
+
+Both PJ301CM Stereo and Thonkiconn WQP419GR land their Ring pin on the isolated
+green pad, so both require bridging to the adjacent slot for the second audio
+channel.
 
 ![TRS jack Ring pads bridged to the adjacent matrix slots 71 and 72](img/stereo-mod/trs_adjacentpins.webp)
 
@@ -106,11 +132,13 @@ Short jumper wires on the back of the PCB work best:
 
 ### Grounding
 
-![Thonkiconn jack with the Sleeve pin bent onto the neighbouring GND pad](img/stereo-mod/Thonkiconn_groundmod.webp)
+- **PJ301CM Stereo:** Pin 1 (Sleeve) sits directly in the footprint's blue GND
+  pad. Solder it in place with no bent pin or extra ground wire.
+- **Thonkiconn WQP419GR (PJ366ST):** the long Sleeve pin sits outside the
+  footprint. Bend it over just far enough to touch the GND pad of the
+  neighbouring footprint and solder the two together.
 
-The Thonkiconn's long Sleeve pin can be bent over just far enough to touch the
-GND pad of the neighbouring footprint. Solder the two together, and no extra
-ground wire is needed.
+![Thonkiconn WQP419GR jack with the Sleeve pin bent onto the neighbouring GND pad](img/stereo-mod/Thonkiconn_groundmod.webp)
 
 ## Source
 
