@@ -4,7 +4,7 @@ Audrey II is a droning horroscape generator instrument for the Daisy Seed + Synt
 based on simple physical modeling principles.
 
 # Latest Firmware
-https://github.com/Synthux-Academy/simple-designer-instruments/raw/refs/heads/main/official/audrey-ii/audrey-ii-v3.bin
+https://github.com/Synthux-Academy/Audrey-II/releases/latest/download/Audrey-II.bin
 
 <img src="https://github.com/user-attachments/assets/cb0d2e1b-73fd-4222-9e5a-a908479afa71" width="700">
 
@@ -55,7 +55,7 @@ Audrey II can take external audio input with a small hardware mod. See [doc/ster
 The easiest way to program an assembled Audrey II is with a pre-built binary file.
 This does not require setting up the toolchain or compiling any code.
 
-1. Download the [latest `.bin` file](https://github.com/Synthux-Academy/simple-designer-instruments/raw/main/official/audrey-ii/audrey-ii.bin).
+1. Download the [latest `.bin` file](https://github.com/Synthux-Academy/Audrey-II/releases/latest/download/Audrey-II.bin).
 2. Go to the [Daisy Web Programmer](https://electro-smith.github.io/Programmer/) in Google Chrome
 3. Connect the Daisy Seed to your computer with a USB cable (double check that the cable you use actually carries data, not just power)
 4. Follow the Help instructions at the top to put the Daisy Seed into bootloader mode and connect it to the web programmer
